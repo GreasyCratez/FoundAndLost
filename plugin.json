@@ -1,0 +1,28 @@
+{
+  "name": "Found & Lost",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "FnLs",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Found & Lost",
+  "knobs": [
+    { "parameter": 5, "label": "Mix" },
+    { "parameter": 2, "label": "L Modify" },
+    { "parameter": 10, "label": "R Modify" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 1, "label": "L Time" },
+    { "parameter": 6, "label": "Blend" },
+    { "parameter": 9, "label": "R Time" }
+  ],
+  "file32": "VST/found---lost-arm32.so",
+  "file64": "VST/found---lost-arm64.so",
+  "description": "Two-channel multi-effect with twelve modes (reverbs, pitch, phaser and spectral warps, tape and granular delay, sub-octave synth and sympathetic pipes, ensemble and tape wobble), series or parallel routing and GLUE, in the style of the Lost + Found pedal. Every control sits on the pedal's own MIDI CC values; dip switches, hidden options, preset slots and a circuit-bent BENT page.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

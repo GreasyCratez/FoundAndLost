@@ -121,4 +121,5 @@ Condensed and Sedgwick Ave use the SIL Open Font License (texts in `tools/fonts/
 
 ## Changes
 
+- **0.1.1** (2026-12-06): The OpenMPC Plugin Manager installs it again. Its installer stopped with "settings edit failed" on every MPC because of the "&" in the name (issue #1). Sound and settings are unchanged from 0.1.0.
 - **0.1.0** (2026-12-05): First version.

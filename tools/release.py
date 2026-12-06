@@ -51,6 +51,62 @@ def fail(msg):
     sys.exit("release.py: " + msg)
 
 
+# open-mpc's install.sh / uninstall.sh (@ OPENMPC_COMMIT, and its main on 2026-12-06) compare the plugin's path with
+# MPC.settings' file="..." as raw text, but MPC.settings stores it XML-escaped: "Found &amp; Lost". So install.sh found
+# "0 entries by file" and stopped with "settings edit failed" on every MPC (GitHub issue #1, MPC Key 37, 2026-12-06;
+# reproduced with MPC_INSTALL_TEST). patch_installers() makes those comparisons use the escaped path. It changes nothing
+# for a name without "&", and catalog_check.py then only warns "install.sh differs from this repo's current template".
+INSTALL_FIX = [
+    ('FILE="$SYNTHS/$SKIN/$SO"\n',
+     'FILE="$SYNTHS/$SKIN/$SO"\n'
+     'FILE_XML=$(printf \'%s\' "$FILE" | sed \'s/&/\\&amp;/g\')   # as MPC.settings stores it ("&" is "&amp;" there)\n'),
+    ('awk -v mode=add -v file="$FILE"', 'awk -v mode=add -v file="$FILE_XML"'),
+    ('n=$(grep -c "file=\\"$FILE\\"" "$SETTINGS.new" || true)',
+     'n=$(grep -c -F "file=\\"$FILE_XML\\"" "$SETTINGS.new" || true)'),
+]
+UNINSTALL_FIX = [
+    ('    D="${E%/*}"\n',
+     '    E=$(printf \'%s\' "$E" | sed \'s/&amp;/\\&/g\')   # MPC.settings stores "&" as "&amp;"\n'
+     '    D="${E%/*}"\n'),
+    ('FILE="$SYNTHS/$SKIN/$SO"\n',
+     'FILE="$SYNTHS/$SKIN/$SO"\n'
+     'FILE_XML=$(printf \'%s\' "$FILE" | sed \'s/&/\\&amp;/g\')   # as MPC.settings stores it ("&" is "&amp;" there)\n'),
+    ('awk -v mode=remove -v file="$FILE"', 'awk -v mode=remove -v file="$FILE_XML"'),
+]
+
+
+def patch_installers(zpath):
+    """Apply INSTALL_FIX / UNINSTALL_FIX inside a per-build zip and update its SHA256SUMS (entry order, dates and modes kept)."""
+    import zipfile
+    with zipfile.ZipFile(zpath) as z:
+        items = [(i, z.read(i.filename)) for i in z.infolist()]
+    top = items[0][0].filename.split("/")[0]
+    data = {i.filename: d for i, d in items}
+    for name, fixes in (("install.sh", INSTALL_FIX), ("uninstall.sh", UNINSTALL_FIX)):
+        key = "%s/%s" % (top, name)
+        text = data[key].decode()
+        for old, new in fixes:
+            if new in text:
+                continue
+            if text.count(old) != 1:
+                fail("%s: %s no longer has %r once: check the fix against open-mpc's current template" % (zpath, name, old))
+            text = text.replace(old, new)
+        data[key] = text.encode()
+    sums_key = "%s/SHA256SUMS" % top
+    lines = []
+    for line in data[sums_key].decode().splitlines():
+        h, f = line.split("  ", 1)
+        if f in ("install.sh", "uninstall.sh"):
+            h = hashlib.sha256(data["%s/%s" % (top, f)]).hexdigest()
+        lines.append("%s  %s" % (h, f))
+    data[sums_key] = ("\n".join(lines) + "\n").encode()
+    tmp = zpath + ".tmp"
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as out:
+        for i, _ in items:
+            out.writestr(i, data[i.filename])
+    os.replace(tmp, zpath)
+
+
 def run(cmd, **kw):
     print("   $ " + " ".join('"%s"' % c if " " in c else c for c in cmd), flush=True)
     r = subprocess.run(cmd, **kw)
@@ -246,6 +302,9 @@ def main():
         run(cmd)
         zips = [os.path.join(out, "%s-%s-mpc-%s.zip" % (stem, version, arch)) for arch in ("armv7", "aarch64")]
         zips = [z for z in zips if os.path.isfile(z)] or fail("sdk_release.py made no zips in %s" % out)
+        if "&" in e["name"]:
+            for z in zips:
+                patch_installers(z)
         checks = []
         for z in zips:
             r = subprocess.run([sys.executable, os.path.join(tools, "catalog_check.py"), z, "--catalog",

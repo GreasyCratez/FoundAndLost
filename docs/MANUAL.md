@@ -3,7 +3,7 @@
 Found & Lost is a two-channel multi-effect plugin for Akai MPC standalones. Its layout and MIDI values follow the
 Lost + Found pedal (Lost + Found-style). Not affiliated with or endorsed by the makers of the original hardware.
 
-This manual is for version 0.1.0.
+This manual is for version 0.1.1.
 
 ## 1. Signal flow
 

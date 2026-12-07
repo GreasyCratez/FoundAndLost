@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "found-lost",
+  "kind": "effect",
+  "style": "multi-fx",
+  "family": "Multi",
+  "tags": ["reverb", "delay", "pitch", "granular", "pedal-style"],
+  "clap": ["audio-effect", "multi-effects", "reverb", "delay", "pitch-shifter", "granular", "stereo"],
+  "vst3": "Fx|Reverb|Delay|Pitch Shift"
+}

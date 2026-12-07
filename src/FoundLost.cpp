@@ -144,6 +144,7 @@ public:
         bpm_.store((float)bpm, std::memory_order_relaxed);
 
         fl::Settings s;
+        s.wetMakeup = 2.2f;   // level-matched, 2026-12-06 (+6.8 dB on the wet; WET VOL still reads relative to this)
         s.wetVol = eff(kWetVol); s.spill = eff(kSpill); s.glue = eff(kGlue);
         s.alt[0] = eff(kLAlt); s.alt[1] = eff(kRAlt); s.eq[0] = eff(kLEq); s.eq[1] = eff(kREq);
         s.mode[0] = effInt(kLMode); s.mode[1] = effInt(kRMode);
@@ -367,6 +368,7 @@ private:
     int catOf(int ch) const
     {
         fl::Settings s;
+        s.wetMakeup = 2.2f;   // level-matched, 2026-12-06 (+6.8 dB on the wet; WET VOL still reads relative to this)
         s.mode[0] = getInt(kLMode); s.mode[1] = getInt(kRMode);
         s.lswap = getBool(kDipLSwap); s.rswap = getBool(kDipRSwap);
         return fl::channelCat(ch, s);
@@ -483,17 +485,17 @@ private:
                              { kRTime, 40 }, { kRAlt, 30 }, { kRouting, 0 }, { kBlend, 70 }, { kMix, 64 }, { kDipSpread, 1 } });
         prog("Rubber Phaser", { { kLMode, 2 }, { kLModify, 30 }, { kLTime, 50 }, { kLAlt, 100 }, { kRMode, 2 }, { kRModify, 100 },
                                 { kRTime, 40 }, { kRAlt, 50 }, { kRouting, 0 }, { kBlend, 50 }, { kMix, 90 } });
-        prog("Glass Organ", { { kLMode, 0 }, { kLModify, 100 }, { kLTime, 60 }, { kLAlt, 90 }, { kRMode, 1 }, { kRModify, 30 },
+        prog("Glass Organ", { { kWetVol, 44 }, { kLMode, 0 }, { kLModify, 100 }, { kLTime, 60 }, { kLAlt, 90 }, { kRMode, 1 }, { kRModify, 30 },
                               { kRTime, 40 }, { kRAlt, 60 }, { kRouting, 2 }, { kBlend, 64 }, { kMix, 80 } });
         prog("Pipe Dream", { { kLMode, 0 }, { kLModify, 10 }, { kLTime, 80 }, { kLAlt, 100 }, { kRMode, 1 }, { kRModify, 112 },
                              { kRTime, 30 }, { kRAlt, 64 }, { kRouting, 2 }, { kBlend, 70 }, { kMix, 70 }, { kResType, 0 } });
-        prog("Prism Wash", { { kLMode, 2 }, { kLModify, 100 }, { kLTime, 40 }, { kLAlt, 40 }, { kRMode, 0 }, { kRModify, 30 },
+        prog("Prism Wash", { { kWetVol, 54 }, { kLMode, 2 }, { kLModify, 100 }, { kLTime, 40 }, { kLAlt, 40 }, { kRMode, 0 }, { kRModify, 30 },
                              { kRTime, 64 }, { kRAlt, 30 }, { kRouting, 0 }, { kBlend, 60 }, { kMix, 70 } });
         prog("Chorus Line", { { kLMode, 0 }, { kLModify, 90 }, { kLTime, 50 }, { kLAlt, 100 }, { kRMode, 2 }, { kRModify, 30 },
                               { kRTime, 40 }, { kRAlt, 100 }, { kRouting, 2 }, { kBlend, 90 }, { kMix, 64 }, { kDipSpread, 1 } });
-        prog("Worn Cassette", { { kLOn, 0 }, { kRMode, 2 }, { kRModify, 110 }, { kRTime, 40 }, { kRAlt, 60 }, { kGlue, 70 },
+        prog("Worn Cassette", { { kWetVol, 127 }, { kLOn, 0 }, { kRMode, 2 }, { kRModify, 110 }, { kRTime, 40 }, { kRAlt, 60 }, { kGlue, 78 },
                                 { kMix, 127 }, { kREq, 30 } });
-        prog("Glued Room", { { kLModify, 96 }, { kLTime, 40 }, { kROn, 0 }, { kGlue, 90 }, { kMix, 50 } });
+        prog("Glued Room", { { kWetVol, 127 }, { kLModify, 96 }, { kLTime, 40 }, { kROn, 0 }, { kGlue, 90 }, { kMix, 50 } });
         prog("Tumble Dry", { { kLOn, 0 }, { kRModify, 100 }, { kRTime, 50 }, { kRAlt, 80 }, { kDipSpread, 1 }, { kMix, 64 } });
         prog("Slow Ramp Swell", { { kLModify, 4 }, { kLTime, 100 }, { kRModify, 26 }, { kDipLMod, 1 }, { kDipBounce, 1 },
                                   { kRampSpeed, 30 }, { kDipSweep, 1 } });

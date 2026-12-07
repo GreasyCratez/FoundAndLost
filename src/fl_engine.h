@@ -35,6 +35,7 @@ inline float volumeGain(float v)   // WET VOLUME: noon = unity, 0 = silent, 127 
 struct Settings
 {
     float wetVol = 64.0f, mix = 64.0f, blend = 64.0f, spill = 0.0f, glue = 0.0f;
+    float wetMakeup = 1.0f;          // level-matched, 2026-12-06: fixed wet-path makeup (the plugin sets it); 1 = the pedal-literal wet
     float time[2] = { 64.0f, 64.0f }, modify[2] = { 40.0f, 90.0f }, alt[2] = { 64.0f, 64.0f }, eq[2] = { 64.0f, 64.0f };
     int mode[2] = { 0, 0 };          // the 1-2-3 / 4-5-6 toggles (0..2)
     int routing = 1;                 // 0 L>R, 1 L+R, 2 L<R
@@ -199,7 +200,7 @@ public:
         const float c = std::min(1.0f, gl * 2.0f);
         const float thrDb = -6.0f - 24.0f * c, ratio = 1.0f + 5.0f * c, makeup = std::pow(10.0f, c * 6.0f / 20.0f);
         const float drive = 1.0f + 10.0f * std::max(0.0f, gl - 0.5f);
-        const float comp = 1.0f / std::pow(drive, 0.6f);
+        const float comp = 1.0f / std::pow(drive, 0.35f);   // level-matched, 2026-12-06: was ^0.6, which took 2-6 dB off every GLUE-heavy sound
         for (int i = 0; i < n; ++i)
         {
             const float e = env_.run(std::max(std::fabs(L[i]), std::fabs(R[i])));
@@ -395,7 +396,8 @@ private:
         // per-block targets, smoothed linearly across the block
         const float mixT = clamp127(s.mix) / 127.0f;
         const float dryT = s.dryKill ? 0.0f : 1.0f - mixT;
-        const float wetT = mixT * volumeGain(s.wetVol);
+        // level-matched, 2026-12-06: the wet engines sit ~8 dB under the dry (a reverb / pitch / warp tail on a plucked or held note), so a linear MIX at noon lost 3-5 dB against bypass; a fixed makeup brings the wet back (see Settings::wetMakeup)
+        const float wetT = mixT * volumeGain(s.wetVol) * s.wetMakeup;
         const float blendT = clamp127(s.blend) / 127.0f, spillT = clamp127(s.spill) / 127.0f;
         if (first_) { dry_ = dryT; wet_ = wetT; blend_ = blendT; spill_ = spillT; first_ = false; }
         const float inv = 1.0f / (float)n;

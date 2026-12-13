@@ -133,4 +133,5 @@ Condensed and Sedgwick Ave use the SIL Open Font License (texts in `tools/fonts/
 
 - **0.1.1** (2026-12-06): The OpenMPC Plugin Manager installs it again. Its installer stopped with "settings edit failed" on every MPC because of the "&" in the name (issue #1). Sound and settings are unchanged from 0.1.0.
 - **0.1.2** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal: the wet sat about 8 dB under the dry, so a linear MIX lost 3-5 dB (fixed +6.8 dB wet makeup; WET VOL still reads relative to it), and GLUE's drive compensation took 2-6 dB off (exponent 0.6 to 0.35; Worn Cassette Glue 70 to 78, Glass Organ / Prism Wash / Worn Cassette / Glued Room got a Wet Vol). Saved projects get louder.
+- **0.1.3** (2026-12-12): Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - **0.1.0** (2026-12-05): First version.

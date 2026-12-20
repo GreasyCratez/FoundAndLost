@@ -356,7 +356,7 @@ private:
         i.name = "Found & Lost";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('F', 'n', 'L', 's');   // == "uid" in plugin.json
-        i.version = 1030;
+        i.version = 1040;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;

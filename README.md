@@ -109,6 +109,9 @@ From [tested.json](tested.json):
 |---|---|---|---|
 | 0.1.0 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |
 | 0.1.2 | MPC Key 61 | 3.10.1.12 | 2026-12-06 |
+| 0.1.4 | MPC Key 61 | 3.11.0.12 | 2026-12-20 |
+
+The Key 61 ran this same build under the version number 0.1.3, before the bump to 0.1.4 (0.1.4 changes only the BENT page's logo).
 
 ## Build from source
 
@@ -135,3 +138,4 @@ Condensed and Sedgwick Ave use the SIL Open Font License (texts in `tools/fonts/
 - **0.1.2** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal: the wet sat about 8 dB under the dry, so a linear MIX lost 3-5 dB (fixed +6.8 dB wet makeup; WET VOL still reads relative to it), and GLUE's drive compensation took 2-6 dB off (exponent 0.6 to 0.35; Worn Cassette Glue 70 to 78, Glass Organ / Prism Wash / Worn Cassette / Glued Room got a Wet Vol). Saved projects get louder.
 - **0.1.3** (2026-12-12): Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - **0.1.0** (2026-12-05): First version.
+- **0.1.4** (2026-12-20): BENT page: the Greasy.wtf mark replaces the old crate logo. Sound, parameters, Q-Links unchanged.

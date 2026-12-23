@@ -105,9 +105,18 @@ mode-change stress, GLUE, and memory at 44.1, 48 and 96 kHz.
 
 ## Skin
 
-The skin is drawn in code (`tools/make_skin.py`, Pillow). Knobs are 88 px, so one film-strip frame (88 x 88 x 4
+The skin is drawn in code (`tools/make_skin.py`, Pillow). The MIDI page's knobs are 84 px, so one film-strip frame (84 x 84 x 4
 bytes) fits in the 32 KB window of PNG compression. Backgrounds use a blending ImageDraw (`bdraw`), because
 `ImageDraw.Draw(im, "RGBA")` on an RGBA image replaces pixels instead of blending them.
+
+### 3D face (0.2.0, 2026-12-22)
+
+Skin only; `skins/Q-Links.json` is byte-identical to 0.1.4's. PEDAL and HIDDEN are one baked page: `tools/face3d.py`
+holds the artwork and the flat positions, `tools/stomp3d/` is the family kit (its README has the loop), `tools/chassis/`
+the checked-in results. Re-bake with `python tools/stomp3d/bake.py` (Blender 5.1); `build_all.py` never needs Blender.
+The confetti is placed last, by a fixed random seed, and keeps clear of every word and part. The mode notes under the
+HOLD keys stand on two lines, because at a readable size they do not fit on one. The preset LED is lit on L and R and
+dark on LIVE, so `make_skin.py` reorders its baked frames.
 
 ## Limits
 
